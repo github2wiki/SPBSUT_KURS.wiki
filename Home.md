@@ -1,6 +1,6 @@
 ## Содержание
 * Глава 1: Основы Linux.
-  * [Часть 1: Что такое Linux?](https://github.com/github2wiki/SPBSUT_KURS/wiki/%D0%A7%D0%B0%D1%81%D1%82%D1%8C-1:-%D0%A7%D1%82%D0%BE-%D1%82%D0%B0%D0%BA%D0%BE%D0%B5-Linux%3FF)
+  * [Часть 1: Что такое Linux?](hhttps://github.com/github2wiki/SPBSUT_KURS/wiki/%D0%A7%D0%B0%D1%81%D1%82%D1%8C-1:-%D0%A7%D1%82%D0%BE-%D1%82%D0%B0%D0%BA%D0%BE%D0%B5-Linux%3F)
   * [Часть 2: Установка CentOS 7.](#)
   * [Часть 3: Работа с файловой структурой Linnux, установка пакетов, работа со службами.](#)
   * [Часть 4: Работа с сетевой подсистемой CentOS, Network Manager и скрипты Networks.](#)
