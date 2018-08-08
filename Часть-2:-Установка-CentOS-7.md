@@ -60,17 +60,64 @@ CentOS использует программу yum для загрузки и у
 
 [[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/10.png]]
 
-В блоке System выбираем Installation Destination. Тут указываем диск, на котрый установится наша система, и нажимаем Done.
+В блоке System выбираем Installation Destination. Тут указываем диск, на котрый установится наша система. В блоке "Other Storage Options" устанавливаем Partitioning = "I will configure partitioning" и нажимаем Done.
 
-[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/11.png]]
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/19.png]]
 
-KDUMP - это инструмент для диагностики и анализа причин сбоев ядра. Его оставляем включенным.
+Перед нами появится меню Manual partitioning. Если мы видим, что на диске уже есть разметка, то смело удаляем её. Выбираем любой из разделов, нажимаем на "-".
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/21.png]]
+
+Устанавливаем чекбокс "Delete all file systems..." , нажимаем Delete it.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/22.png]]
+
+Теперь создаем дефолтную разметку, следим, чтобы использовался LVM.
+
+> Logical Volume Manager (LVM) - это очень мощная система управления томами с данными для Linux. Она позволяет создавать поверх физических разделов (или даже неразбитых винчестеров) логические тома, которые в самой системе будут видны как обычные блочные устройства с данными (т.е. как обычные разделы). Основные преимущества LVM в том, что во-первых одну группу логических томов можно создавать поверх любого количества физических разделов, а во-вторых размер логических томов можно легко менять прямо во время работы. Кроме того, LVM поддерживает механизм снапшотов, копирование разделов «на лету» и зеркалирование, подобное RAID-1.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/23.png]]
+
+Теперь давайте немного изменим дефолтную разметку, сделав /var отдельным разделом. Для начала, нам нужно убедиться, что у нас есть свободное пространство для каталога. В примере успользуется диск на 8ГБ, так что я буду делать /var на 2 ГБ. Вам необходимо делать его в зависимости от размеров вашего дискового пространства. Отрежем от корня "/" эти 2 ГБ. Выбираем корень, сейчас там 6344МБ, это значит, что нам необзодимо сделать его на 4296МБ, то есть отрезать 2048МБ. Устанавливаем Desired Capacity = 4296.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/26.png]]
+
+Теперь нажимаем "+", добавляем точку монтирования /var, Desired Capacity можно не заполнять, тогда под раздел выделится все доступное пространство. Нажимаем Add mount point.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/27.png]]
+
+Получаем такую разметку. Нажимаем Done, и после, подтверждаем изменения.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/28.png]]
+
+Следующий пункт, KDUMP - это инструмент для диагностики и анализа причин сбоев ядра. Его оставляем включенным.
 
 [[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/12.png]]
 
-Далее идет настройка сети. Здесь можно настроить сеть "в графическом режиме", не трогая файлы конфигурации. Но мы будем настраивать сеть вручную. Здесь можно поменять Hostname на удобный нам. для этого меняем текст в поле Host name на то, что нужно, и нажимаем Apply. Проверяем Current host name. Если не указали здесь имя, то ничего, поменять его не составит труда.
+Далее идет настройка сети. Здесь можно настроить сеть "в графическом режиме", не трогая файлы конфигурации. Но мы будем настраивать сеть вручную. Здесь можно поменять Hostname на удобный нам. для этого меняем текст в поле Host name на то, что нужно, и нажимаем Apply. Проверяем Current host name. 
 
-[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/13.png]]
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/32.png]]
+
+Теперь давайте установим статическую адресацию на перввый интерфейс. Выбираем его, и нажимаем "Configure...". Появится такое меню.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/34.png]]
+
+Выбираем вкладку IPv4 Settings.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/35.png]]
+
+
+Устанавливаем Method как Manual.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/36.png]]
+
+Нажимаем Add, и вписываем парамметры статического подключения. 
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/38.png]]
+
+Нажимаем Save, и включаем интерфейс.
+
+[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/39.png]]
 
 Когда мы все настроим, то кнопка "Begin Installation" загорится синим, и сообщения снизу, выделенные желтым, исчезнут. Нажимаем кнопку "Begin Installation".
 
@@ -80,11 +127,7 @@ KDUMP - это инструмент для диагностики и анали�
 
 [[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/15.png]]
 
-Выбираем первый пункт, и создаем пароль для пользователя root. Нажимаем Done.
-
-[[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/16.png]]
-
-После выбираем второй пункт, создаем пользователя, с которого будем выполнять все действия. При создании пользователя отмечаем "Make this user administrator", иначе прийдется вручную добавлять его в группу wheel.
+Первый пункт пропускаем. В целях безопасности, задавать пароль на root мы не будем, пользователя с правами администратора будет вполне достаточно. Но, не стоит терять пароль от него, так как восстановить доступ в таком случае будет уже нельзя. Выбираем второй пункт, создаем пользователя, с которого будем выполнять все действия. При создании пользователя отмечаем "Make this user administrator".
 
 [[https://github.com/github2wiki/SPBSUT_KURS/blob/master/Chapter%201/Part%202/17.png]]
 
