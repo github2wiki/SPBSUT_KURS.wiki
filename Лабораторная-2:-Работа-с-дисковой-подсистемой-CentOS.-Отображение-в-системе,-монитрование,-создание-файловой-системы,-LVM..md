@@ -158,7 +158,7 @@ sudo lvcreate -n media -L 6G vg1
 sudo mkfs.ext4 /dev/vg1/media
 ```
 
-Теперь, с каталоге пользователя, создадим каталог media.
+Теперь, в каталоге пользователя, создадим каталог media.
 
 ```sh
 mkdir ~/media
