@@ -124,8 +124,8 @@ ceph osd getcrushmap -o {имя_файла}
 
 Просмотр состояния OSD
 ```
-ceph osd status
-ceph osd tree
+# ceph osd status
+# ceph osd tree
 ```
 
 
