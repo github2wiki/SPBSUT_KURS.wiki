@@ -20,7 +20,7 @@ ceph osd pool create swimming-pool 128
 ceph osd lspools
 ```
 
-## cephx пользователь для libvirt
+## ceph пользователь для libvirt
 
 Для того, что бы Ceph и libvirt могли взаимодействовать друг с другом необходимо создать пользователя в ceph, которого будет использовать libvirt и задать ему права ему права .
 ```
